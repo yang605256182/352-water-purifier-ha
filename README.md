@@ -254,29 +254,6 @@ export WATER352_PASSWORD='your-password'
 352 云端**没有公开的局域网控制协议**，净水器只能云端轮询。实时性受限于轮询间隔，
 不建议把间隔设得太低（默认 60 秒，最低 30 秒），以免触发风控。
 
-## 工作原理
-
-```mermaid
-flowchart LR
-    A[352Life 账号] --> B[352 REST<br/>app.352air.com]
-    B --> C[阿里云 OpenAccount<br/>OAuth]
-    C --> D[阿里云 IoT<br/>api.link.aliyun.com]
-    D --> E[Water352Client]
-    E --> F[Water352Coordinator<br/>轮询 + 令牌续期]
-    F --> G[HA 实体]
-```
-
-认证链：
-
-1. `POST /api/v1/enduser/login` 获取 352 access token。
-2. OpenAccount `loginbyoauth` 用 access token 换取 OA session。
-3. `createSessionByAuthCode` 换取阿里云 IoT Token（约 20 小时）。
-4. `listBindingByAccount` 获取设备列表。
-5. `thing/tsl/get` 读取设备功能定义。
-6. `thing/properties/get|set` 读写物模型属性，明确支持无参数冲洗动作时使用服务调用。
-
-签名、端点和属性表的细节见 [docs/PROTOCOL.md](docs/PROTOCOL.md)。
-
 ## 隐私与安全
 
 - 集成只访问 `app.352air.com`、`api.link.aliyun.com`、`sdk.openaccount.aliyun.com`
@@ -286,28 +263,6 @@ flowchart LR
 - 诊断下载会脱敏账号、密码、设备 ID。
 - 本项目使用官方 App 内置的阿里云 AppKey/AppSecret 完成 OAuth；这些凭证不是你的
   账号密码，但可能随 App 更新而变化。
-
-
-目录结构：
-
-```text
-custom_components/water_352/
-├── __init__.py          # 入口、服务注册
-├── api.py               # 352 + 阿里云客户端（无 HA 依赖）
-├── config_flow.py       # 配置 / 重新认证 / 选项
-├── coordinator.py       # 轮询、令牌恢复、乐观更新
-├── entity.py            # 实体基类
-├── sensor.py
-├── binary_sensor.py
-├── switch.py
-├── number.py
-├── properties.py        # 物模型别名与值转换（无 HA 依赖）
-├── diagnostics.py
-├── manifest.json
-├── services.yaml
-├── strings.json
-└── translations/
-```
 
 ### 适配新属性
 
