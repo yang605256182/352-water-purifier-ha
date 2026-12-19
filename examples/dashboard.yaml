@@ -1,0 +1,59 @@
+# 把实体 ID 替换成你自己的（开发者工具 → 状态中搜索 352）
+type: vertical-stack
+cards:
+  - type: heading
+    heading: 352 厨房净水器
+    icon: mdi:water-check
+
+  - type: tile
+    entity: sensor.352_s130_pure_water_tds
+    name: 纯水 TDS
+    icon: mdi:water-check
+    color: teal
+
+  - type: tile
+    entity: sensor.352_s130_raw_water_tds
+    name: 原水 TDS
+    icon: mdi:water
+
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: gauge
+        entity: sensor.352_s130_composite_filter_life
+        name: 复合滤芯
+        min: 0
+        max: 100
+        needle: true
+        severity:
+          green: 50
+          yellow: 20
+          red: 0
+      - type: gauge
+        entity: sensor.352_s130_ro_filter_life
+        name: RO 滤芯
+        min: 0
+        max: 100
+        needle: true
+        severity:
+          green: 50
+          yellow: 20
+          red: 0
+
+  - type: entities
+    title: 状态
+    entities:
+      - sensor.352_s130_water_temperature
+      - sensor.352_s130_total_pure_water
+      - sensor.352_s130_water_tank_level
+      - binary_sensor.352_s130_water_shortage
+      - binary_sensor.352_s130_water_leak
+      - switch.352_s130_child_lock
+
+  - type: history-graph
+    title: 最近 24 小时水质
+    hours_to_show: 24
+    entities:
+      - sensor.352_s130_raw_water_tds
+      - sensor.352_s130_pure_water_tds

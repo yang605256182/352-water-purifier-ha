@@ -1,0 +1,272 @@
+{
+  "config": {
+    "flow_title": "352 净水器",
+    "step": {
+      "user": {
+        "title": "登录 352 账号",
+        "description": "使用 352Life App 的手机号/账号和密码登录。集成只通过 352 云端读取设备状态。",
+        "data": {
+          "account": "账号",
+          "password": "密码"
+        }
+      },
+      "select_devices": {
+        "title": "选择设备",
+        "description": "账号 {account} 下发现 {count} 台设备。请选择要接入的净水器/净饮机。",
+        "data": {
+          "devices": "设备"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新认证 352 账号",
+        "description": "账号 {account} 的登录状态已失效，请输入新的密码。",
+        "data": {
+          "password": "密码"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "账号或密码错误，请检查后重试。",
+      "cannot_connect": "无法连接 352 云服务，请检查网络后重试。",
+      "unknown": "发生未知错误，请查看 Home Assistant 日志。",
+      "no_devices": "该账号下没有发现任何设备，请先在 352Life App 中绑定设备。",
+      "no_devices_selected": "请至少选择一台设备。",
+      "no_water_devices": "所选设备中没有净水器/净饮机。本集成仅支持 352 净水设备。"
+    },
+    "abort": {
+      "already_configured": "该 352 账号已经配置过了。",
+      "reauth_successful": "重新认证成功。",
+      "no_devices": "该账号下没有可用设备。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "352 集成选项",
+        "description": "调整轮询频率、选择设备，或启用未知属性诊断传感器。修改后集成会自动重新加载。",
+        "data": {
+          "devices": "启用的设备",
+          "scan_interval": "轮询间隔（秒）",
+          "include_unknown": "创建未知属性的诊断传感器",
+          "learn_settings": "学习 352Life 的选项编码或核对水量单位"
+        }
+      },
+      "feature": {
+        "title": "选择设备和设置",
+        "description": "先在 App 查看原来的选项，提交后将读取第一份状态。仅读取设备。",
+        "data": {
+          "target": "净水器",
+          "setting": "学习或核对的项目"
+        }
+      },
+      "units": {
+        "title": "确认云端原始单位",
+        "description": "{name} 的属性为 {field}，原始数值为 {raw}。请与同一时刻 App 数字比较。示例中原始值 1500 对应 App 的 1.5 L 时应选择 ml。零值无法判断，请稍后再试。",
+        "data": {
+          "unit": "原始数值的单位"
+        }
+      },
+      "pair": {
+        "title": "对照 App 学习选项",
+        "description": "已读取第一份状态。请只在 352Life 中修改「{name}」，等 App 确认后填写前后选项。请勿在用水过程中操作。已记录的选项有 {learned}。",
+        "data": {
+          "before": "修改前",
+          "after": "修改后"
+        }
+      },
+      "verify": {
+        "title": "复核原来的设置",
+        "description": "请在 352Life 中将「{name}」恢复到「{original}」。App 显示恢复后再提交，集成会再次读取并核对。取消不会保存本次学习。"
+      },
+      "liters": {
+        "title": "用 App 核对水量",
+        "description": "未找到明确的「{name}」字段。请输入第 {index} 次读数，单位为升。第一次填完后，等正常取水结束并同步，再填不同的第二次读数。两次应在同一天完成。",
+        "data": {
+          "liters": "App 当前读数（L）"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "请至少选择一台设备。",
+      "no_water_devices": "所选设备中没有净水器/净饮机。",
+      "bad_pair": "请选择两个不同的选项。",
+      "not_unique": "没有找到唯一可用的变化字段。请等几秒再提交，或取消并下载诊断。",
+      "conflict": "两次记录的编码冲突，请核对 App。",
+      "read_error": "未能读取设备，请稍后重试。",
+      "not_restored": "还没有收到原值，请稍候再提交。",
+      "same_volume": "两次读数需要不同，请等用量变化。",
+      "bad_volume": "请填写非负升数。"
+    },
+    "abort": {
+      "no_devices": "当前账号下没有可用设备。",
+      "read_error": "未能读取设备，请稍后重试。",
+      "no_field": "没有匹配到该水量属性，请下载集成诊断以便适配。",
+      "daily_counters": "本机的每日水量由毫升累计表自动计算，无需学习单位。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "raw_water_tds": {
+        "name": "原水 TDS"
+      },
+      "finished_water_tds": {
+        "name": "纯水 TDS"
+      },
+      "water_temperature": {
+        "name": "水温"
+      },
+      "hot_water_temperature": {
+        "name": "热水温度"
+      },
+      "cold_water_temperature": {
+        "name": "冷水温度"
+      },
+      "set_temperature": {
+        "name": "设定温度"
+      },
+      "keep_warm_temperature": {
+        "name": "保温温度"
+      },
+      "raw_water_temperature": {
+        "name": "原水温度"
+      },
+      "ambient_temperature": {
+        "name": "环境温度"
+      },
+      "total_pure_water": {
+        "name": "累计净水量"
+      },
+      "filter_life_1": {
+        "name": "复合滤芯寿命"
+      },
+      "filter_life_2": {
+        "name": "RO 滤芯寿命"
+      },
+      "filter_life_3": {
+        "name": "后置滤芯寿命"
+      },
+      "filter_life_4": {
+        "name": "滤芯 4 寿命"
+      },
+      "filter_days_1": {
+        "name": "复合滤芯剩余天数"
+      },
+      "filter_days_2": {
+        "name": "RO 滤芯剩余天数"
+      },
+      "filter_days_3": {
+        "name": "后置滤芯剩余天数"
+      },
+      "filter_days_4": {
+        "name": "滤芯 4 剩余天数"
+      },
+      "water_level": {
+        "name": "水箱水量"
+      },
+      "wifi_rssi": {
+        "name": "WiFi 信号"
+      },
+      "error_code": {
+        "name": "故障代码"
+      }
+    },
+    "binary_sensor": {
+      "water_shortage": {
+        "name": "缺水"
+      },
+      "leak_water": {
+        "name": "漏水"
+      },
+      "filter_expired": {
+        "name": "滤芯到期"
+      },
+      "water_making": {
+        "name": "正在制水"
+      },
+      "heating": {
+        "name": "正在加热"
+      },
+      "keep_warm": {
+        "name": "保温中"
+      },
+      "flushing": {
+        "name": "正在冲洗"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "童锁"
+      },
+      "power": {
+        "name": "电源"
+      },
+      "heating": {
+        "name": "加热"
+      },
+      "keep_warm": {
+        "name": "保温"
+      },
+      "uv": {
+        "name": "UV 杀菌"
+      },
+      "sterilization": {
+        "name": "杀菌"
+      },
+      "night_mode": {
+        "name": "夜间模式"
+      },
+      "voice": {
+        "name": "语音提示"
+      },
+      "smart_mode": {
+        "name": "智能模式"
+      },
+      "auto_flush": {
+        "name": "自动冲洗"
+      }
+    },
+    "number": {
+      "set_temperature": {
+        "name": "设定温度"
+      },
+      "keep_warm_temperature": {
+        "name": "保温温度"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "未找到对应的 352 设备，请重新加载集成后重试。"
+    },
+    "cannot_set_property": {
+      "message": "设置 {property} 失败：{error}"
+    },
+    "auth_expired": {
+      "message": "352 登录状态已失效，请重新加载集成或完成重新认证：{error}"
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "刷新全部设备",
+      "description": "立即从 352 云端刷新该账号下所有净水器的状态。"
+    },
+    "set_property": {
+      "name": "设置设备属性",
+      "description": "直接向 352 云端物模型写入属性，用于高级控制。",
+      "fields": {
+        "device_id": {
+          "name": "设备",
+          "description": "要操作的 352 净水器设备。"
+        },
+        "property": {
+          "name": "属性标识符",
+          "description": "物模型属性名，例如 ChildLockSwitch、SetTemperature。"
+        },
+        "value": {
+          "name": "属性值",
+          "description": "要写入的值；支持数字、布尔值和字符串。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# 漏水 / 缺水时立即提醒
+# 请把 entity_id 替换为实际实体
+alias: 352 漏水或缺水告警
+description: 352 净水器报告漏水或缺水时发送通知
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.352_s130_water_leak
+    to: "on"
+  - trigger: state
+    entity_id: binary_sensor.352_s130_water_shortage
+    to: "on"
+conditions: []
+actions:
+  - action: notify.persistent_notification
+    data:
+      title: 352 净水器告警
+      message: >-
+        {{ trigger.to_state.attributes.friendly_name }} 已触发，
+        请立即检查设备。
+mode: single

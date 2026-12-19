@@ -1,0 +1,17 @@
+{
+  "domain": "water_352",
+  "name": "352 Water Purifier",
+  "codeowners": [
+    "@your-github-name"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/your-github-name/ha-352-water-purifier",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/your-github-name/ha-352-water-purifier/issues",
+  "loggers": [
+    "custom_components.water_352"
+  ],
+  "requirements": [],
+  "version": "0.2.3"
+}

@@ -1,0 +1,272 @@
+{
+  "config": {
+    "flow_title": "352 Water Purifier",
+    "step": {
+      "user": {
+        "title": "Sign in to 352",
+        "description": "Use the account and password from the 352Life app. The integration only reads device state through the 352 cloud.",
+        "data": {
+          "account": "Account",
+          "password": "Password"
+        }
+      },
+      "select_devices": {
+        "title": "Select devices",
+        "description": "{count} device(s) found on {account}. Select the water purifiers/dispensers to add.",
+        "data": {
+          "devices": "Devices"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate 352",
+        "description": "The session for {account} has expired. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid account or password.",
+      "cannot_connect": "Unable to reach the 352 cloud. Check your network and try again.",
+      "unknown": "Unexpected error. Check the Home Assistant log for details.",
+      "no_devices": "No devices were found on this account. Bind a device in the 352Life app first.",
+      "no_devices_selected": "Select at least one device.",
+      "no_water_devices": "The selected devices are not water purifiers. This integration only supports 352 water devices."
+    },
+    "abort": {
+      "already_configured": "This 352 account is already configured.",
+      "reauth_successful": "Reauthentication successful.",
+      "no_devices": "No supported devices were found on this account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "352 options",
+        "description": "Change the polling interval, select devices, or expose unknown properties as diagnostic sensors. The integration reloads automatically.",
+        "data": {
+          "devices": "Enabled devices",
+          "scan_interval": "Polling interval (seconds)",
+          "include_unknown": "Create diagnostic sensors for unknown properties",
+          "learn_settings": "学习 352Life 的选项编码或核对水量单位"
+        }
+      },
+      "feature": {
+        "title": "选择设备和设置",
+        "description": "先在 App 查看原来的选项，提交后将读取第一份状态。仅读取设备。",
+        "data": {
+          "target": "净水器",
+          "setting": "学习或核对的项目"
+        }
+      },
+      "units": {
+        "title": "确认云端原始单位",
+        "description": "{name} 的属性为 {field}，原始数值为 {raw}。请与同一时刻 App 数字比较。示例中原始值 1500 对应 App 的 1.5 L 时应选择 ml。零值无法判断，请稍后再试。",
+        "data": {
+          "unit": "原始数值的单位"
+        }
+      },
+      "pair": {
+        "title": "对照 App 学习选项",
+        "description": "已读取第一份状态。请只在 352Life 中修改「{name}」，等 App 确认后填写前后选项。请勿在用水过程中操作。已记录的选项有 {learned}。",
+        "data": {
+          "before": "修改前",
+          "after": "修改后"
+        }
+      },
+      "verify": {
+        "title": "复核原来的设置",
+        "description": "请在 352Life 中将「{name}」恢复到「{original}」。App 显示恢复后再提交，集成会再次读取并核对。取消不会保存本次学习。"
+      },
+      "liters": {
+        "title": "用 App 核对水量",
+        "description": "未找到明确的「{name}」字段。请输入第 {index} 次读数，单位为升。第一次填完后，等正常取水结束并同步，再填不同的第二次读数。两次应在同一天完成。",
+        "data": {
+          "liters": "App 当前读数（L）"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Select at least one device.",
+      "no_water_devices": "The selected devices are not water purifiers.",
+      "bad_pair": "请选择两个不同的选项。",
+      "not_unique": "没有找到唯一可用的变化字段。请等几秒再提交，或取消并下载诊断。",
+      "conflict": "两次记录的编码冲突，请核对 App。",
+      "read_error": "未能读取设备，请稍后重试。",
+      "not_restored": "还没有收到原值，请稍候再提交。",
+      "same_volume": "两次读数需要不同，请等用量变化。",
+      "bad_volume": "请填写非负升数。"
+    },
+    "abort": {
+      "no_devices": "No supported devices are available on this account.",
+      "read_error": "未能读取设备，请稍后重试。",
+      "no_field": "没有匹配到该水量属性，请下载集成诊断以便适配。",
+      "daily_counters": "本机的每日水量由毫升累计表自动计算，无需学习单位。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "raw_water_tds": {
+        "name": "Raw water TDS"
+      },
+      "finished_water_tds": {
+        "name": "Pure water TDS"
+      },
+      "water_temperature": {
+        "name": "Water temperature"
+      },
+      "hot_water_temperature": {
+        "name": "Hot water temperature"
+      },
+      "cold_water_temperature": {
+        "name": "Cold water temperature"
+      },
+      "set_temperature": {
+        "name": "Target temperature"
+      },
+      "keep_warm_temperature": {
+        "name": "Keep-warm temperature"
+      },
+      "raw_water_temperature": {
+        "name": "Raw water temperature"
+      },
+      "ambient_temperature": {
+        "name": "Ambient temperature"
+      },
+      "total_pure_water": {
+        "name": "Total purified water"
+      },
+      "filter_life_1": {
+        "name": "Composite filter life"
+      },
+      "filter_life_2": {
+        "name": "RO filter life"
+      },
+      "filter_life_3": {
+        "name": "Post filter life"
+      },
+      "filter_life_4": {
+        "name": "Filter 4 life"
+      },
+      "filter_days_1": {
+        "name": "Composite filter days remaining"
+      },
+      "filter_days_2": {
+        "name": "RO filter days remaining"
+      },
+      "filter_days_3": {
+        "name": "Post filter days remaining"
+      },
+      "filter_days_4": {
+        "name": "Filter 4 days remaining"
+      },
+      "water_level": {
+        "name": "Water tank level"
+      },
+      "wifi_rssi": {
+        "name": "WiFi signal"
+      },
+      "error_code": {
+        "name": "Error code"
+      }
+    },
+    "binary_sensor": {
+      "water_shortage": {
+        "name": "Water shortage"
+      },
+      "leak_water": {
+        "name": "Water leak"
+      },
+      "filter_expired": {
+        "name": "Filter expired"
+      },
+      "water_making": {
+        "name": "Making water"
+      },
+      "heating": {
+        "name": "Heating"
+      },
+      "keep_warm": {
+        "name": "Keeping warm"
+      },
+      "flushing": {
+        "name": "Flushing"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "heating": {
+        "name": "Heating"
+      },
+      "keep_warm": {
+        "name": "Keep warm"
+      },
+      "uv": {
+        "name": "UV sterilization"
+      },
+      "sterilization": {
+        "name": "Sterilization"
+      },
+      "night_mode": {
+        "name": "Night mode"
+      },
+      "voice": {
+        "name": "Voice prompts"
+      },
+      "smart_mode": {
+        "name": "Smart mode"
+      },
+      "auto_flush": {
+        "name": "Auto flush"
+      }
+    },
+    "number": {
+      "set_temperature": {
+        "name": "Target temperature"
+      },
+      "keep_warm_temperature": {
+        "name": "Keep-warm temperature"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "The 352 device could not be found. Reload the integration and try again."
+    },
+    "cannot_set_property": {
+      "message": "Failed to set {property}: {error}"
+    },
+    "auth_expired": {
+      "message": "The 352 session has expired. Reload the integration or reauthenticate: {error}"
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh all devices",
+      "description": "Refresh all water purifiers on this account from the 352 cloud."
+    },
+    "set_property": {
+      "name": "Set device property",
+      "description": "Write a raw thing-model property for advanced control.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The 352 water purifier to control."
+        },
+        "property": {
+          "name": "Property identifier",
+          "description": "Thing-model property, for example ChildLockSwitch or SetTemperature."
+        },
+        "value": {
+          "name": "Value",
+          "description": "Value to write; numbers, booleans, and strings are accepted."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# 滤芯寿命低于 10% 时提醒
+# 请把 entity_id 替换为实际实体
+alias: 352 滤芯寿命提醒
+description: 352 净水器滤芯寿命低于阈值时发送持久通知
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.352_s130_composite_filter_life
+    below: 10
+  - trigger: numeric_state
+    entity_id: sensor.352_s130_ro_filter_life
+    below: 10
+conditions: []
+actions:
+  - action: notify.persistent_notification
+    data:
+      title: 352 滤芯需要更换
+      message: >-
+        {{ trigger.to_state.attributes.friendly_name }} 当前剩余
+        {{ trigger.to_state.state }}%，请尽快更换滤芯。
+mode: single

@@ -1,0 +1,30 @@
+refresh:
+  name: 刷新全部设备
+  description: 立即从 352 云端刷新该账号下所有净水器的状态。
+  fields: {}
+
+set_property:
+  name: 设置设备属性
+  description: >-
+    直接向 352 云端物模型写入属性，用于尚未内置为实体的高级控制。
+    布尔值可填写 1/0 或 true/false，数字会自动转换。
+  fields:
+    device_id:
+      name: 设备
+      description: 要操作的 352 净水器设备。
+      required: true
+      selector:
+        device:
+          integration: water_352
+    property:
+      name: 属性标识符
+      description: 物模型属性名，例如 ChildLockSwitch、SetTemperature。
+      required: true
+      selector:
+        text:
+    value:
+      name: 属性值
+      description: 要写入的值；支持数字、布尔值和字符串。
+      required: true
+      selector:
+        text:
